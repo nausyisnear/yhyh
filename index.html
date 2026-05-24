@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Monaco</title>
+
+<style>
+    body {
+        margin: 0;
+        background: rgb(17, 15, 21);
+        overflow: hidden;
+    }
+
+    #editor {
+        width: 100vw;
+        height: 100vh;
+    }
+</style>
+</head>
+<body>
+
+<div id="editor"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+<script>
+require.config({ paths: { vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs" }});
+
+require(["vs/editor/editor.main"], function () {
+
+    monaco.editor.defineTheme("voltDark", {
+        base: "vs-dark",
+        inherit: true,
+        rules: [],
+        colors: {
+            "editor.background": "#110f15"
+        }
+    });
+
+    monaco.editor.create(document.getElementById("editor"), {
+        value: "print(\"working 2026\")",
+        language: "javascript",
+        theme: "voltDark",
+        fontSize: 14,
+        automaticLayout: true
+    });
+});
+</script>
+
+</body>
+</html>
